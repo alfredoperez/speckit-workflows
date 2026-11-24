@@ -1,0 +1,27 @@
+# companion-custom: a hand-shaped Companion pipeline.
+# Rebuild after any edit: python3 .specify/extensions/companion/scripts/build-pipeline.py
+commands:
+  specify:
+    phases:
+      - name: gather
+        nodes: [resolve-dir]
+      - name: classify
+        nodes: [classify-size, persist-size]
+      - name: author
+        nodes: [draft-spec]
+      - name: wrap-up
+        nodes: [quality-checklist, branch, finalize, handoff]
+    hooks:
+      after:
+        draft-spec:
+          - { type: skill, ref: "house-check" }
+  plan:
+    hooks:
+      before:
+        handoff:
+          - { type: prompt, text: "Name the one test file each new function in the plan will get, per the constitution's Tested by node --test rule." }
+  implement:
+    hooks:
+      after:
+        implement-exec:
+          - { type: node, ref: "house-review" }

@@ -1,0 +1,19 @@
+# companion-superpowers: three obra/superpowers skills hooked into the Companion pipeline.
+# Rebuild after any edit: python3 .specify/extensions/companion/scripts/build-pipeline.py
+# Only test-driven-development earns its place in a hands-off /speckit-companion-auto run; see README.md.
+commands:
+  specify:
+    hooks:
+      before:
+        draft-spec:
+          - { type: skill, ref: "brainstorming", text: "No one is here to answer in an auto run: settle each question with your own recommended answer, write no design doc, and do not hand off to writing-plans. Carry the result into draft-spec." }
+  plan:
+    hooks:
+      after:
+        plan-doc:
+          - { type: skill, ref: "writing-plans", text: "Use it to check plan.md, not to write a second plan: no files under docs/superpowers/, no execution handoff." }
+  implement:
+    hooks:
+      before:
+        implement-exec:
+          - { type: skill, ref: "test-driven-development", text: "Follow its red, green, refactor loop for every task in tasks.md." }

@@ -1,0 +1,17 @@
+# companion-matt-pocock: three of Matt Pocock's skills hooked into the Companion pipeline.
+# Rebuild after any edit: python3 .specify/extensions/companion/scripts/build-pipeline.py
+# to-spec and implement are marked disable-model-invocation, so they cannot be hooked; see README.md.
+commands:
+  specify:
+    hooks:
+      before:
+        draft-spec:
+          - { type: skill, ref: "grilling", text: "Run it hands-off: do not wait for answers, take your recommended answer to each question, then carry the settled decisions into draft-spec." }
+  implement:
+    hooks:
+      before:
+        implement-exec:
+          - { type: skill, ref: "tdd", text: "Work test-first, one red-green cycle per task." }
+      after:
+        implement-exec:
+          - { type: skill, ref: "code-review", text: "Commit the work first so there is a diff, then review against spec.md with the commit before implement as the fixed point." }

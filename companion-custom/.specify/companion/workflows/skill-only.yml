@@ -1,0 +1,9 @@
+# skill-only: the house-check skill hook and nothing else, shipped phases and order.
+# Switch to it from the Workflow switcher in the builder, or set `workflow: skill-only`
+# in .specify/companion.yml, then rebuild.
+commands:
+  specify:
+    hooks:
+      after:
+        draft-spec:
+          - { type: skill, ref: "house-check" }

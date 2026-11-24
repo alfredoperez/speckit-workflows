@@ -1,0 +1,10 @@
+installed: []
+settings:
+  auto_execute_hooks: true
+hooks:
+  after_plan:
+    - extension: house
+      command: house-note
+      enabled: true
+      optional: false
+      description: Log a house note after plan
