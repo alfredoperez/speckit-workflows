@@ -45,5 +45,15 @@
       }
     ]
   },
-  "artifactCount": 7
+  "artifactCount": 7,
+  "inputs": {
+    ".specify/companion.yml": "bea51646f38f8c918c81a5c2a07dc6296dc1d3c8d890fd2462e01b3127a9da68",
+    ".specify/companion/nodes/house-review.md": "6ff5a0b3cef4b12d2d9a51786df412c380e6a5343c8dab8fca2d23f7be341fb1",
+    ".specify/companion/workflows/skill-only.yml": "3dd5b56fcb2d945ab2cf615a19ccb483afb4513c2311c036be8093d3bc181cf3",
+    ".specify/templates/checklist-template.md": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1",
+    ".specify/templates/constitution-template.md": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    ".specify/templates/plan-template.md": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4",
+    ".specify/templates/spec-template.md": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    ".specify/templates/tasks-template.md": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842"
+  }
 }

@@ -1,1 +1,19 @@
-../../../.specify/extensions/companion/.specify-dev/agent-commands/claude/speckit-companion-after-specify/SKILL.md
+---
+name: speckit-companion-after-specify
+description: Capture the current spec-kit step into .spec-context.json for the Companion GUI
+compatibility: Requires spec-kit project structure with .specify/ directory
+metadata:
+  author: alfredoperez
+  source: companion:commands/speckit.companion.after-specify.md
+  version: 0.29.0
+user-invocable: true
+disable-model-invocation: false
+---
+
+# Capture Specify Finish
+
+Run this from the repository root to record that specify finished; if `python3` is missing, say the step was not recorded and carry on.
+
+```bash
+python3 .specify/extensions/companion/scripts/write-context.py --hook finish --step specify
+```
