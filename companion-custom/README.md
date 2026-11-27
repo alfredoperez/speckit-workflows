@@ -12,7 +12,7 @@ SpecKit Companion with a pipeline shaped by hand in `.specify/companion.yml`, on
 
 There is no custom step. The trial showed that a step added after implement is drawn in the run but never dispatched by auto, so this folder leaves steps alone rather than show one that silently does nothing.
 
-What to look for in the Workflow Builder: the changes chip counts the customized lanes, the hooks tally reads 3, specify's `author` phase holds only `draft-spec`, and the Workflow switcher offers `skill-only` beside the current configuration and `shipped`. Switching rewrites `companion.yml`'s `workflow:` key; build again afterwards.
+What to look for in the Workflow Builder: specify, plan and implement are marked changed; each hook sits inside the card of the node it hangs on, with whether it ran last time; specify's `author` phase holds only `draft-spec`; and the Workflow menu in the header offers `skill-only` beside this project's own. Switching rewrites `companion.yml`'s `workflow:` key, and the build bar at the bottom asks you to build again.
 
 After editing `companion.yml` by hand, rebuild so the commands the assistant reads pick it up:
 

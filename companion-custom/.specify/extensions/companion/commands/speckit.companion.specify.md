@@ -122,6 +122,8 @@ Produce a feature specification: prioritized user stories with acceptance scenar
 <!-- /speckit-companion:node draft-spec -->
 <!-- speckit-companion:hook after-draft-spec-0 -->
 Invoke the `house-check` skill now that `draft-spec` is done.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'specify/after/draft-spec/0/skill:house-check=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook after-draft-spec-0 -->
 <!-- /speckit-companion:phase author -->
 <!-- speckit-companion:phase wrap-up -->

@@ -80,8 +80,11 @@ from capture import (  # noqa: E402,F401
     _entry_identity,
     _parsed_batch,
     _parsed_classification,
+    append_amendments,
     append_capture_entries,
     append_decisions,
+    append_hook_runs,
+    parse_hook_outcome,
     apply_batch,
     append_string_list,
     append_verification_runs,
@@ -921,6 +924,11 @@ def _main() -> int:
              "JSON object with a 'note' key (plus step/kind), or bare text. Repeatable.",
     )
     parser.add_argument(
+        "--amend", dest="amendments", action="append", default=None, metavar="JSON|TEXT",
+        help="Append an amendment to amendments[] (never de-duped). JSON object with a 'what' key "
+             "(plus why/by/replanned), or bare text. Never moves status. Repeatable.",
+    )
+    parser.add_argument(
         "--expectation", dest="expectations", action="append", default=None, metavar="TEXT",
         help="Append an out-of-scope/non-goal string to expectations[] (de-duped). Repeatable.",
     )
@@ -975,10 +983,11 @@ def _main() -> int:
     parser.add_argument(
         "--batch", dest="batch", default=None, metavar="JSON",
         help="Apply the whole end-of-step capture volley in one call — a JSON object with "
-             "any of verified/decisions/concerns/expectations/context/coverage (with tasks/tests/"
+             "any of verified/decisions/concerns/amendments/expectations/context/coverage (with tasks/tests/"
              "title/assumes)/step_summary/"
              "last_action, written through the same additive writers. Collapses the volley "
-             "to one invocation; each writer still performs its own atomic write.",
+             "to one invocation; each writer still performs its own atomic write. Every list "
+             "de-dupes except amendments, which appends on each run.",
     )
     parser.add_argument(
         "--close-task", dest="close_task", default=None, metavar="TaskID",
@@ -990,6 +999,12 @@ def _main() -> int:
         "--classification", dest="classification", default=None, metavar="JSON",
         help="Store the size classification object {projectedFiles, projectedTasks, "
              "scopeSignal, verdict}; verdict (simple|normal|oversized) is required.",
+    )
+    parser.add_argument(
+        "--hook-outcome", dest="hook_outcomes", action="append", default=None,
+        metavar="STEP/WHEN/ANCHOR/INDEX/TYPE[:REF]=ran|skipped[: WHY]",
+        help="Record whether a node hook ran, in hookRuns[]. Rides on any other call "
+             "without changing what that call does. Repeatable.",
     )
     args = parser.parse_args()
     # `--batch -` reads the JSON from stdin, so a quoted heredoc carries apostrophes safely.
@@ -1017,14 +1032,20 @@ def _main() -> int:
     # Terminal state belongs in `status`, not `currentStep`. Skipped in task-sync
     # mode, which always operates on the implement step.
     capture_mode = bool(
-        args.decisions or args.verified or args.verify_runs or args.concerns or args.expectations
+        args.decisions or args.verified or args.verify_runs or args.concerns or args.amendments or args.expectations
         or args.coverage_req or args.assumes or args.risk or args.risk_raise or args.mutation_report or args.step_summary or args.classification or args.context_entries
         or args.batch or args.request
     )
     # `--feature-dir` if it was given; the resolved one is not bound until later,
     # and a project's own steps are discoverable from either.
     steps_here = known_steps(args.feature_dir)
-    if not args.tasks_file and not args.task and not args.close_task and not args.mark_complete and not args.set_pairs and not args.materialize and not args.finish and not args.advance and not args.fold and not capture_mode and (args.step == "done" or args.step not in steps_here):
+    # A hook record usually rides on a call the step makes anyway; alone, it is
+    # the whole call and must not be read as a bare step start.
+    hook_only = bool(args.hook_outcomes) and not (
+        args.tasks_file or args.task or args.close_task or args.mark_complete or args.set_pairs
+        or args.materialize or args.finish or args.advance or args.fold or capture_mode or args.hook
+        or _has_flag(sys.argv, "--kind") or _has_flag(sys.argv, "--status"))
+    if not hook_only and not args.tasks_file and not args.task and not args.close_task and not args.mark_complete and not args.set_pairs and not args.materialize and not args.finish and not args.advance and not args.fold and not capture_mode and (args.step == "done" or args.step not in steps_here):
         msg = (f"Skipping: '{args.step}' is not a step this project has "
                f"({', '.join(sorted(steps_here))}).")
         print(f"[companion] {msg}", file=sys.stderr)
@@ -1068,12 +1089,40 @@ def _main() -> int:
     # Silently absorbing it is what left a new spec stuck on `specifying` with its
     # close recorded nowhere. Name the flag that fixes it and fail loudly; an
     # explicit --feature-dir keeps every idempotent path exactly as it was.
-    if _unscoped_specify_on_finished_spec(args, feature_dir, capture_mode):
+    if not hook_only and _unscoped_specify_on_finished_spec(args, feature_dir, capture_mode):
         msg = (f"refusing: {feature_dir} already finished specify; this is the previous "
                f"spec. Pass --feature-dir <the new spec folder>.")
         print(f"[companion] {msg}", file=sys.stderr)
         _record_outcome(False, msg)
         return 2
+
+    if args.hook_outcomes:
+        records, bad = [], []
+        for raw in args.hook_outcomes:
+            try:
+                records.append(parse_hook_outcome(raw))
+            except ValueError as exc:
+                bad.append(f"not recording hook outcome: {exc}")
+        # A specify hook can fire before the new spec folder exists; alone and
+        # pointer-resolved, a finished spec is the previous one, so its record would be misfiled.
+        if (hook_only and _pointer_resolved(args) and any(r["step"] == "specify" for r in records)
+                and _has_complete(canonical_log(read_ctx(feature_dir / ".spec-context.json")), "specify")):
+            dropped = [r for r in records if r["step"] == "specify"]
+            records = [r for r in records if r["step"] != "specify"]
+            bad.append(f"not recording {len(dropped)} specify hook outcome(s): {feature_dir} already "
+                       f"finished specify, so this is the previous spec. Pass --feature-dir <the new spec folder>.")
+        for line in bad:
+            print(f"[companion] {line}", file=sys.stderr)
+        try:
+            target = append_hook_runs(feature_dir, records)
+        except Exception as exc:  # noqa: BLE001 - a record never fails the call it rides on
+            target, bad = None, [*bad, f"skipped the hook record write: {exc}"]
+            print(f"[companion] Warning: {bad[-1]}", file=sys.stderr)
+        if target is not None:
+            print(f"[companion] Recorded {len(records)} hook outcome(s) in {target}")
+        if hook_only:
+            _record_outcome(not bad, "; ".join(bad) or None)
+            return 2 if bad and not records else 0
 
     # Caller-error validation for --classification (exit 2, per the capture contract):
     # a malformed classification is a bug in the emitting body, not a runtime miss.
@@ -1168,6 +1217,10 @@ def _main() -> int:
         if args.concerns:
             target = append_capture_entries(feature_dir, "concerns", "note", args.concerns)
             captured.append(f"[companion] Recorded {len(args.concerns)} concern(s) in {target}")
+        if args.amendments:
+            target = append_amendments(feature_dir, args.amendments)
+            if target:
+                captured.append(f"[companion] Recorded {len(args.amendments)} amendment(s) in {target}")
         if args.expectations:
             target = append_string_list(feature_dir, "expectations", args.expectations)
             captured.append(f"[companion] Recorded {len(args.expectations)} expectation(s) in {target}")
@@ -1408,11 +1461,12 @@ _OP_FLAGS = (
     ("--fold", "fold"),
     ("--hook", "hook"),
     ("--event", "event"),
+    ("--hook-outcome", "hook-outcome"),
 )
 
 _CAPTURE_FLAGS = (
     "--batch",
-    "--decision", "--verified", "--concern", "--expectation", "--context",
+    "--decision", "--verified", "--concern", "--amend", "--expectation", "--context",
     "--coverage-req", "--step-summary", "--classification",
     "--request", "--assumes", "--risk", "--risk-raise", "--mutation-report",
 )

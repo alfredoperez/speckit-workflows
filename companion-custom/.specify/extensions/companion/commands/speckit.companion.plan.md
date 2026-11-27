@@ -125,6 +125,8 @@ When it prints reader briefs, dispatch every one of them in a single message, un
 <!-- /speckit-companion:node side-files -->
 <!-- speckit-companion:hook before-handoff-0 -->
 Name the one test file each new function in the plan will get, per the constitution's Tested by node --test rule.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'plan/before/handoff/0/prompt=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook before-handoff-0 -->
 <!-- speckit-companion:node handoff -->
 <!-- speckit-companion:part timing -->

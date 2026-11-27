@@ -4,8 +4,8 @@ Four ready-to-open example projects, each with a differently customized spec-dri
 
 | Folder | Workflow | What it customizes | Skills | What to look for in the Workflow Builder |
 |---|---|---|---|---|
-| [stock-with-hooks](stock-with-hooks/) | Stock Spec Kit, no Companion | A skill hook after plan in `.specify/extensions.yml`, and a spec template override adding a `## House rules` section | `house-note` (project skill) | A stock board. The hook shows on plan with an on/off checkbox; the board cannot add one, and the override does not show. |
-| [companion-custom](companion-custom/) | Companion, shaped by hand | A skill hook, an instruction hook, a node hook, a node moved to another phase, and a second saved workflow | `house-check` (project skill), `house-review` (project node) | The changes chip, three hooks, specify's `author` phase holding only `draft-spec`, and `skill-only` in the Workflow switcher. |
+| [stock-with-hooks](stock-with-hooks/) | Stock Spec Kit, no Companion | A skill hook after plan in `.specify/extensions.yml`, and a spec template override adding a `## House rules` section | `house-note` (project skill) | A stock board with the same lanes as Companion. The hook sits inside plan's card, **+ before / + after** on every card add more, and the overridden template is listed under Documents. |
+| [companion-custom](companion-custom/) | Companion, shaped by hand | A skill hook, an instruction hook, a node hook, a node moved to another phase, and a second saved workflow | `house-check` (project skill), `house-review` (project node) | Three hooks inside their nodes' cards, specify's `author` phase holding only `draft-spec`, and `skill-only` in the header's Workflow menu. |
 | [companion-superpowers](companion-superpowers/) | Companion + obra/superpowers | Three skill hooks: before draft-spec, after plan-doc, before implement-exec | `brainstorming`, `writing-plans`, `test-driven-development` | Three skill hooks, one each on specify, plan and implement. |
 | [companion-matt-pocock](companion-matt-pocock/) | Companion + Matt Pocock's skills | Three skill hooks: before draft-spec, and before and after implement-exec | `grilling`, `tdd`, `code-review` | Three skill hooks, one on specify and two around `implement-exec`. |
 
@@ -29,7 +29,20 @@ After editing a Companion folder's `.specify/companion.yml` by hand, rebuild so 
 
     python3 .specify/extensions/companion/scripts/build-pipeline.py
 
-## What the trial found
+## Rerun on the redesigned builder (27 Nov 2026)
+
+All four were run again, once each, with Claude Haiku, hands-off, on the Companion version that ships the redesigned builder. That version also asks the assistant to record each hook as ran or skipped, and the board shows that record on the hook.
+
+| Folder | Skill calls in the transcript | What the hook record said |
+|---|---|---|
+| stock-with-hooks | `house-note` after plan; `SKILL-LOG.md` written; spec ends with `## House rules` | (stock keeps no record) |
+| companion-custom | `house-check`; `HOUSE-LOG.md` has both the skill and the `house-review` node | house-check ran |
+| companion-superpowers | none of the three | brainstorming ran, test-driven-development ran; writing-plans not recorded |
+| companion-matt-pocock | `grilling`, `code-review` | both ran; tdd not recorded |
+
+**The hook record is the assistant's word, not proof.** In the Superpowers run it recorded two skills as ran that it never called or even opened. Where a skill did run, the record matched. Read the transcript when it matters.
+
+## What the first trial found
 
 Each of these workflows was run end to end with a small model in a throwaway sandbox, and a second agent read the session transcripts to check what really happened.
 

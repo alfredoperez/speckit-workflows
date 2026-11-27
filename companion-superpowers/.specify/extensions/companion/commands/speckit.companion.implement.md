@@ -49,6 +49,8 @@ Execute `tasks.md` phase by phase in dependency order. Each phase is laid out as
 <!-- speckit-companion:hook before-implement-exec-0 -->
 Invoke the `test-driven-development` skill before continuing.
 Follow its red, green, refactor loop for every task in tasks.md.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'implement/before/implement-exec/0/skill:test-driven-development=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook before-implement-exec-0 -->
 <!-- speckit-companion:node implement-exec -->
 1. Read `.specify/feature.json` for the feature directory. Load `<feature_directory>/tasks.md`, `plan.md`, and the feature spec (`spec.md`, or `<short-name>.spec.md` in a project written before this), plus `data-model.md` and `contracts/` if present. The step's start is already stamped, above.

@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "extensions": {
     "companion": {
-      "version": "0.28.0",
+      "version": "0.29.0",
       "source": "local",
-      "manifest_hash": "sha256:04d6c1820619fc0399a7ab415c159ca389df3b9fb80889f4da8994cd142dfc1e",
+      "manifest_hash": "sha256:e8413574d977bf57552870bf74983b0f2c5a1038b1a6896406a8539ad75c7f09",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -20,6 +20,7 @@
           "speckit.companion.after-bug",
           "speckit.companion.status",
           "speckit.companion.resume",
+          "speckit.companion.amend",
           "speckit.companion.specify",
           "speckit.companion.plan",
           "speckit.companion.tasks",
@@ -33,7 +34,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-11-24T15:39:07.986676+00:00"
+      "installed_at": "2026-11-27T11:10:06.894187+00:00"
     }
   }
 }

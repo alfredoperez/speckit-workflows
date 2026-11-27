@@ -49,6 +49,8 @@ Execute `tasks.md` phase by phase in dependency order. Each phase is laid out as
 <!-- speckit-companion:hook before-implement-exec-0 -->
 Invoke the `tdd` skill before continuing.
 Work test-first, one red-green cycle per task.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'implement/before/implement-exec/0/skill:tdd=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook before-implement-exec-0 -->
 <!-- speckit-companion:node implement-exec -->
 1. Read `.specify/feature.json` for the feature directory. Load `<feature_directory>/tasks.md`, `plan.md`, and the feature spec (`spec.md`, or `<short-name>.spec.md` in a project written before this), plus `data-model.md` and `contracts/` if present. The step's start is already stamped, above.
@@ -77,6 +79,8 @@ Work test-first, one red-green cycle per task.
 <!-- speckit-companion:hook after-implement-exec-0 -->
 Invoke the `code-review` skill now that `implement-exec` is done.
 Commit the work first so there is a diff, then review against spec.md with the commit before implement as the fixed point.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'implement/after/implement-exec/0/skill:code-review=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook after-implement-exec-0 -->
 <!-- speckit-companion:node check-requirements -->
 6a. **Read the recorded size first**: `.spec-context.json` → the `size` field, where a missing value means `normal`. At `simple` size, skip this check; at `normal` or `oversized`, run it.

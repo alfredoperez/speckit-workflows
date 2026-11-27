@@ -105,6 +105,8 @@ Produce a feature specification: prioritized user stories with acceptance scenar
 <!-- speckit-companion:hook before-draft-spec-0 -->
 Invoke the `grilling` skill before continuing.
 Run it hands-off: do not wait for answers, take your recommended answer to each question, then carry the settled decisions into draft-spec.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'specify/before/draft-spec/0/skill:grilling=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook before-draft-spec-0 -->
 <!-- speckit-companion:node draft-spec -->
 **Where the request names two or more code areas and you have a subagent tool, dispatch one read-only worker per area first**, each returning the files that area exposes and the conventions it follows, never file contents. Those findings are what you record as `context` in the wrap-up and what plan reads. One area, or no subagent tool: look yourself.

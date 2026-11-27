@@ -83,6 +83,8 @@ When it prints reader briefs, dispatch every one of them in a single message, un
 <!-- speckit-companion:hook after-plan-doc-0 -->
 Invoke the `writing-plans` skill now that `plan-doc` is done.
 Use it to check plan.md, not to write a second plan: no files under docs/superpowers/, no execution handoff.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'plan/after/plan-doc/0/skill:writing-plans=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook after-plan-doc-0 -->
 <!-- speckit-companion:node pick-blocks -->
    **Add a block to `plan.md` only where the change needs one.** Skip this at `simple` size. Decide each row, then run the command with the names that apply, or `none`, and write what it prints into `plan.md`.

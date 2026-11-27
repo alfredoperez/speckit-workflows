@@ -72,6 +72,8 @@ Execute `tasks.md` phase by phase in dependency order. Each phase is laid out as
 <!-- /speckit-companion:node implement-exec -->
 <!-- speckit-companion:hook after-implement-exec-0 -->
 Re-read the code you just wrote against `.specify/memory/constitution.md` (plain functions, one test file beside each, small diffs) and fix anything that breaks a rule before continuing. Then append one line `house-review ran at implement` to HOUSE-LOG.md at the repo root.
+
+Record it on your next `write-context.py` call: add `--hook-outcome 'implement/after/implement-exec/0/node:house-review=ran'`, or `=skipped: <why>` if you did not run it.
 <!-- /speckit-companion:hook after-implement-exec-0 -->
 <!-- speckit-companion:node check-requirements -->
 6a. **Read the recorded size first**: `.spec-context.json` → the `size` field, where a missing value means `normal`. At `simple` size, skip this check; at `normal` or `oversized`, run it.
