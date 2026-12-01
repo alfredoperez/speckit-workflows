@@ -1,0 +1,40 @@
+# git log --all --oneline (scratch copy, after all runs)
+* db19999 remove lean
+* 82557af run4 lean plan
+* a875db7 drop plan.md before lean run
+* 4f9c231 add lean (temporary)
+* 813e621 run2+3 outputs
+* c820626 add rollout preset
+* 120bb51 add agent-context
+| * a289dfb run1 spec
+|/  
+* b3ccc56 add git extension
+* a29f5f2 initial
+
+# plan.md headings from run 3 (rollout preset installed)
+## Summary
+## Technical Context
+## Constitution Check
+## Project Structure
+## Complexity Tracking
+## Rollout
+
+# plan.md headings from run 4 (lean installed)
+## Summary
+## Technical Context
+## Constitution Check
+## Design Decisions
+## Architecture
+## Project Structure
+## Requirement Coverage
+## Testing Approach
+## Risks
+## Complexity Tracking
+
+# SKILL-LOG.md after run 4
+house-note ran after plan
+
+# git branch (scratch copy)
+  001-starred-todos
+* 002-todo-due-dates
+  main

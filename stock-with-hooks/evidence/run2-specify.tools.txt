@@ -1,0 +1,37 @@
+TEXT   Checking hooks and project setup first.
+BASH   'cat .specify/extensions.yml 2>&1; echo ---; cat .specify/init-options.json 2>&1; echo ---; ls specs 2>&1; echo ---; ls .specify .specify/memory 2>&1; ls'
+TEXT   ## Extension Hooks |  | **Automatic Pre-Hook**: git | Executing: `/speckit-git-feature` | EXECUTE_COMMAND: speckit.git.feature
+SKILL  speckit-git-feature todo-due-dates
+BASH   "git rev-parse --is-inside-work-tree && cat .specify/extensions/git/git-config.yml 2>&1 | grep -E 'branch_(numbering|template|prefix)'; .specify/extensions/git/scripts/bash/create-new-feature-branch.sh --json --short-name"
+TEXT   Branch `002-todo-due-dates` created. Now resolving the template and reading the project context.
+BASH   'git branch --show-current; git branch -a; cat .specify/feature.json; echo ---; cat .specify/memory/constitution.md; echo ---; cat README.md RUNS.md package.json; find src -type f | head -50; echo ---; .specify/scripts/ba'
+BASH   "git ls-tree -r --name-only 001-starred-todos | grep -E '^specs/' ; echo ---; cat src/todos.js; ls .specify/templates/overrides/"
+TEXT   Writing the spec to `specs/002-todo-due-dates`. I numbered it 002, not 001, because `specs/001-starred-todos` already exists on the starred branch and would collide on merge.
+BASH   'mkdir -p specs/002-todo-due-dates/checklists && python3 -c "import json,sys;open(\'specs/002-todo-due-dates/spec.md\',\'w\').write(json.load(open(sys.argv[1]))[\'TEMPLATE_CONTENT\'])" "/private/tmp/claude-501/-private-tmp-clau'
+WRITE  proj/specs/002-todo-due-dates/spec.md
+TEXT   Validating against the checklist. All items pass on the first pass.
+WRITE  proj/specs/002-todo-due-dates/checklists/requirements.md
+TEXT   I wrote the spec and it passed all 16 quality checks on the first pass. I left nothing marked for clarification. |  | - **Branch:** `002-todo-due-dates`, created by the git pre-hook. | - **Spec:** `specs/002-todo-due-dates/spec.md` | - **Checklist:** `specs/002-todo-due-dates/checklists/requirements.md` | - **Pointer updated:** `.specify/feature.json` used to point at `specs/001-starred-todos`. It now points at the new folder, so `/speckit-plan` picks up this feature. |  | **What the spec covers** | - **Story 1 (P1):** a reader sets, changes or clears a due date. Dates have no time of day, and an invalid date
+RESULT success turns 10 cost 0.6336154
+
+
+# Hook blocks the agent printed (verbatim lines)
+
+## Extension Hooks
+**Automatic Pre-Hook**: git
+Executing: `/speckit-git-feature`
+EXECUTE_COMMAND: speckit.git.feature
+
+## Extension Hooks
+**Optional Hook**: git
+Command: `/speckit-git-commit`
+Description: Auto-commit after specification
+Prompt: Commit specification changes?
+To execute: `/speckit-git-commit`
+
+## Extension Hooks
+**Optional Hook**: agent-context
+Command: `/speckit-agent-context-update`
+Description: Refresh agent context after specification
+Prompt: Execute speckit.agent-context.update?
+To execute: `/speckit-agent-context-update`

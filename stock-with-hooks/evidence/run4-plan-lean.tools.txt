@@ -1,0 +1,14 @@
+BASH   'cat .specify/feature.json && ls -la && ls .specify .specify/memory && cat .specify/memory/constitution.md'
+TEXT   Constitution is an unfilled template. Reading the spec and code next.
+BASH   'ls -la specs/* && cat specs/002-todo-due-dates/spec.md && cat package.json README.md SKILL-LOG.md RUNS.md && find src -type f | head -50'
+BASH   'cat src/todos.js && echo ---- && cat .specify/extensions.yml && echo ---- && cat .claude/skills/house-note/SKILL.md && echo ---- && cd specs/002-todo-due-dates && cat research.md data-model.md quickstart.md && ls -R cont'
+BASH   'cd proj && node --version; ls tests 2>&1; cat specs/002-todo-due-dates/checklists/requirements.md | head -40'
+TEXT   Writing `plan.md`, built on the research, data model, and contract files already in the feature folder.
+WRITE  proj/specs/002-todo-due-dates/plan.md
+TEXT   I wrote the plan to `specs/002-todo-due-dates/plan.md`. It reuses the research, data model, contract and quickstart files from the earlier run, and they all agree with each other. |  | **What the plan says:** | - **Every todo gets an optional due date**, stored as a `YYYY-MM-DD` string or `null`. A new `setDue(id, due)` sets, changes or clears it, and `add()` takes `{ due }`. | - **Bad dates are refused.** Something like `2026-02-31` throws a `RangeError` and the todo stays as it was. | - **`list()` puts overdue todos first**, oldest due date first. Everything else keeps its creation order. If nothing i
+RESULT success turns 6 cost 0.5136008
+
+
+# Hook blocks the agent printed (verbatim lines)
+
+(none)

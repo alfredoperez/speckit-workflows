@@ -1,0 +1,27 @@
+BASH   'cat .specify/extensions.yml 2>&1; echo ---; cat .specify/init-options.json 2>&1; echo ---; ls specs 2>&1; ls .specify/memory 2>&1; ls'
+TEXT   ## Extension Hooks |  | **Automatic Pre-Hook**: git | Executing: `/speckit-git-feature` | EXECUTE_COMMAND: speckit.git.feature
+SKILL  speckit-git-feature Let a reader mark any todo as starred, and add a Starred filter to the list view
+BASH   'git rev-parse --is-inside-work-tree && cat .specify/extensions/git/git-config.yml 2>&1; .specify/extensions/git/scripts/bash/create-new-feature-branch.sh --json --short-name "starred-todos" "Let a reader mark any todo as'
+TEXT   Branch `001-starred-todos` is ready. Now resolving the template and reading the project context.
+BASH   '.specify/scripts/bash/resolve-template.sh spec-template --json > "$TMPDIR/tpl.json" 2>&1; echo "exit=$?"; python3 -c "import json,sys;d=json.load(open(\'$TMPDIR/tpl.json\'));print(d.get(\'TEMPLATE_CONTENT\') or d)"; echo ---'
+BASH   'cat src/todos.js; cat .specify/templates/overrides/spec-template.md'
+BASH   'mkdir -p specs/001-starred-todos/checklists && python3 -c "import json;print(json.load(open(\'$TMPDIR/tpl.json\'))[\'TEMPLATE_CONTENT\'],end=\'\')" > specs/001-starred-todos/spec.md && printf \'{\\n  "feature_directory": "specs/'
+WRITE  proj/specs/001-starred-todos/spec.md
+WRITE  proj/specs/001-starred-todos/checklists/requirements.md
+TEXT   ## Extension Hooks |  | **Optional Hook**: git | Command: `/speckit-git-commit` | Description: Auto-commit after specification |  | Prompt: Commit specification changes? | To execute: `/speckit-git-commit` |  | --- |  | I wrote the spec for starred todos. It passed all 16 quality checks on the first try and has no open questions, so it is ready for `/speckit-plan`. |  | - **Branch:** `001-starred-todos`. The required git hook created it and switched to it. | - **Spec:** `specs/001-starred-todos/spec.md` | - **Checklist:** `specs/001-starred-todos/checklists/requirements.md` | - **`.specify/feature.json`** now points at the s
+RESULT success turns 10 cost 0.6256916000000001
+
+
+# Hook blocks the agent printed (verbatim lines)
+
+## Extension Hooks
+**Automatic Pre-Hook**: git
+Executing: `/speckit-git-feature`
+EXECUTE_COMMAND: speckit.git.feature
+
+## Extension Hooks
+**Optional Hook**: git
+Command: `/speckit-git-commit`
+Description: Auto-commit after specification
+Prompt: Commit specification changes?
+To execute: `/speckit-git-commit`

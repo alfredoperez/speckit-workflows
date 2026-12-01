@@ -1,0 +1,34 @@
+{
+  "description": "",
+  "id": "template:spec-template",
+  "kind": "template",
+  "name": "spec-template",
+  "stack": [
+    {
+      "active": true,
+      "hidden": false,
+      "id": "template:spec-template",
+      "layer": "project",
+      "lookupId": "project:_:template:spec-template",
+      "manifestPath": null,
+      "presetId": null,
+      "presetName": null,
+      "sourceId": "_",
+      "sourcePath": null,
+      "strategy": "replace"
+    },
+    {
+      "active": false,
+      "hidden": true,
+      "id": "template:spec-template",
+      "layer": null,
+      "lookupId": null,
+      "manifestPath": null,
+      "presetId": null,
+      "presetName": null,
+      "sourceId": null,
+      "sourcePath": null,
+      "strategy": "replace"
+    }
+  ]
+}

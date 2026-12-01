@@ -1,0 +1,23 @@
+schema_version: "1.0"
+
+preset:
+  id: "rollout"
+  name: "Rollout"
+  version: "1.0.0"
+  description: "Adds a Rollout section to every plan"
+  author: "stock-with-hooks demo"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.4.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "plan-template"
+      file: "templates/rollout.md"
+      description: "Rollout section at the end of plan.md"
+      strategy: "append"
+
+tags:
+  - "rollout"

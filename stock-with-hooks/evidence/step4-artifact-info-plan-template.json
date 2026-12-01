@@ -1,0 +1,34 @@
+{
+  "description": "Rollout section at the end of plan.md",
+  "id": "template:plan-template",
+  "kind": "template",
+  "name": "plan-template",
+  "stack": [
+    {
+      "active": true,
+      "hidden": false,
+      "id": "template:plan-template",
+      "layer": "preset",
+      "lookupId": "preset:rollout:template:plan-template",
+      "manifestPath": ".specify/presets/rollout/preset.yml",
+      "presetId": "rollout",
+      "presetName": "Rollout",
+      "sourceId": "rollout",
+      "sourcePath": ".specify/presets/rollout/templates/rollout.md",
+      "strategy": "append"
+    },
+    {
+      "active": false,
+      "hidden": false,
+      "id": "template:plan-template",
+      "layer": null,
+      "lookupId": null,
+      "manifestPath": null,
+      "presetId": null,
+      "presetName": null,
+      "sourceId": null,
+      "sourcePath": null,
+      "strategy": "replace"
+    }
+  ]
+}

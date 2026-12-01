@@ -1,0 +1,42 @@
+TEXT   ## Extension Hooks |  | **Optional Pre-Hook**: git | Command: `/speckit-git-commit` | Description: Auto-commit before implementation planning |  | Prompt: Commit outstanding changes before planning? | To execute: `/speckit-git-commit` |  | Running plan setup.
+BASH   '.specify/scripts/bash/setup-plan.sh --json; echo; cat specs/002-todo-due-dates/plan.md; ls .claude/skills/house-note; cat .claude/skills/house-note/SKILL.md; ls src; ls test* 2>&1; node --version'
+TEXT   Writing the plan and design docs. The project is one plain-JS module (`src/todos.js`) with no dependencies, so no research agents are needed. Every unknown resolves from the code.
+WRITE  proj/specs/002-todo-due-dates/plan.md
+WRITE  proj/specs/002-todo-due-dates/research.md
+WRITE  proj/specs/002-todo-due-dates/data-model.md
+WRITE  proj/specs/002-todo-due-dates/contracts/todos-module.md
+WRITE  proj/specs/002-todo-due-dates/quickstart.md
+TEXT   ## Extension Hooks |  | **Automatic Hook**: house | Executing: `/house-note` | EXECUTE_COMMAND: house-note
+SKILL  house-note 
+BASH   'echo "house-note ran after plan" >> SKILL-LOG.md && cat SKILL-LOG.md'
+TEXT   ## Extension Hooks |  | **Optional Hook**: git | Command: `/speckit-git-commit` | Description: Auto-commit after implementation planning |  | Prompt: Commit plan changes? | To execute: `/speckit-git-commit` |  | ## Extension Hooks |  | **Optional Hook**: agent-context | Command: `/speckit-agent-context-update` | Description: Refresh agent context after planning |  | Prompt: Execute speckit.agent-context.update? | To execute: `/speckit-agent-context-update` |  | --- |  | The plan for due dates is written on branch `002-todo-due-dates`. It changes `src/todos.js` in place, adds one test file, and adds no dependencies. |  | **Design** | - **D
+RESULT success turns 10 cost 0.989573
+
+
+# Hook blocks the agent printed (verbatim lines)
+
+## Extension Hooks
+**Optional Pre-Hook**: git
+Command: `/speckit-git-commit`
+Description: Auto-commit before implementation planning
+Prompt: Commit outstanding changes before planning?
+To execute: `/speckit-git-commit`
+
+## Extension Hooks
+**Automatic Hook**: house
+Executing: `/house-note`
+EXECUTE_COMMAND: house-note
+
+## Extension Hooks
+**Optional Hook**: git
+Command: `/speckit-git-commit`
+Description: Auto-commit after implementation planning
+Prompt: Commit plan changes?
+To execute: `/speckit-git-commit`
+
+## Extension Hooks
+**Optional Hook**: agent-context
+Command: `/speckit-agent-context-update`
+Description: Refresh agent context after planning
+Prompt: Execute speckit.agent-context.update?
+To execute: `/speckit-agent-context-update`

@@ -1,0 +1,27 @@
+$ specify preset add --dev ../presets/rollout-section-try   # strategy replace-section, section: "Rollout"
+(first try used `section: "Rollout"` as the docs say; second `section: "rollout"`)
+Validation Error: ... replace-section selector must be a non-empty lowercase anchor (letters, numbers, hyphens, underscores; no leading #)
+
+$ # third try: selector: "rollout"
+  plan-template: 
+proj/.specify/presets/rollout-section-tr
+y/templates/rollout.md
+    (top layer from: rollout-section-try v1.0.0)
+Error: {"code": "SECTION_NOT_FOUND", "preset": "rollout-section-try", "contribution": "proj/.specify/presets/rollout-section-try/templates/rollout.md", "artifact": "plan-template", "selector": "rollout", "match_count": 0, "candidates": [], "remediation": "Check the selector and current target headings."}
+$ # fourth try: selector: "complexity-tracking" (an existing heading), at priority 20 under rollout
+  plan-template: 
+proj/.specify/presets/rollout/templates/
+rollout.md
+    (top layer from: rollout v1.0.0)
+    Final output is composed from multiple preset layers; the path above is the 
+highest-priority contributing layer.
+
+  Composition chain:
+    1. [base] core → 
+proj/.specify/templates/plan-template.md
+    2. [replace-section] rollout-section-try v1.0.0 → 
+proj/.specify/presets/rollout-section-tr
+y/templates/rollout.md
+    3. [append] rollout v1.0.0 → 
+proj/.specify/presets/rollout/templates/
+rollout.md

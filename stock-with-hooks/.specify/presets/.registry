@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "rollout": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:6441861a6a1fa0166f0c848a830274d84591e6c61a635dac1c8414221fd0bd7f",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": {},
+      "installed_at": "2026-12-01T12:51:17.438509+00:00"
+    }
+  }
+}
